@@ -56,7 +56,7 @@ jobs:
             --label "org.opencontainers.image.version=$VERSION-zh" \
             -t "$IMAGE:$VERSION-zh" .
 
-      - name: Test startup, version and persisted configuration upgrade
+      - name: Test upgrade, rollback and version
         env:
           VERSION: ${{ steps.release.outputs.version }}
         run: bash .github/workflows/scripts/test-local-image.sh "$IMAGE:$VERSION-zh" "v$VERSION-zh"

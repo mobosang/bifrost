@@ -396,18 +396,35 @@ test("localizes the workspace navigation and provider empty state", async ({ pag
   await page.screenshot({ path: testInfo.outputPath("workspace-zh-CN.png"), fullPage: true });
 });
 
-test("shows Chinese recovery text even when the application bundle fails", async ({ page }) => {
-  await page.route(/\/(?:app\/main\.tsx|assets\/.*\.js)(?:\?.*)?$/, (route) => route.abort());
-  await page.route("**/assets/i18n-test-missing.js", (route) => route.abort());
-  await page.goto("/login");
-  await page.evaluate(() => {
-    const script = document.createElement("script");
-    script.src = "/assets/i18n-test-missing.js";
-    document.body.append(script);
+for (const { assetResponse, heading, status } of [
+  {
+    assetResponse: "404 - Static asset not found",
+    heading: "Bifrost 正在升级",
+    status: "正在等待升级完成…",
+  },
+  {
+    assetResponse: "404 - Proxy could not find this file",
+    heading: "无法加载 Bifrost",
+    status: "无法访问控制台文件",
+  },
+]) {
+  test(`shows Chinese recovery text for ${assetResponse}`, async ({ page }) => {
+    await page.route(/\/(?:app\/main\.tsx|assets\/.*\.js)(?:\?.*)?$/, (route) =>
+      route.fulfill({ status: 404, contentType: "text/plain", body: assetResponse }),
+    );
+    await page.goto("/login");
+    await page.evaluate(() => {
+      // The dev server uses /app/main.tsx, which the fallback does not probe as a built asset.
+      if (document.querySelector('script[type="module"][src*="/assets/"]')) return;
+      const script = document.createElement("script");
+      script.src = "/assets/i18n-test-missing.js";
+      document.body.append(script);
+    });
+    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+    await expect(page.getByText(status, { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "立即刷新" })).toBeVisible();
   });
-  await expect(page.getByRole("heading", { name: "Bifrost 正在升级" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "立即刷新" })).toBeVisible();
-});
+}
 
 test("ignores an unsupported saved locale", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("bifrost.locale", "unsupported"));
@@ -435,6 +452,8 @@ test("switches language in Client Settings and preserves it across reloads", asy
   });
   await page.goto("/workspace/config/client-settings");
   await expect(page.getByTestId("client-settings-language-select")).toContainText("简体中文");
+  await expect(page.getByTestId("client-settings-bifrost-url")).toContainText("Bifrost 网关地址");
+  await expect(page.getByTestId("client-settings-openapi-url")).toContainText("OpenAPI 规范地址");
   await page.getByTestId("client-settings-language-select").click();
   await page.getByTestId("client-settings-language-option-ja").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");

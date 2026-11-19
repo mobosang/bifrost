@@ -1,8 +1,11 @@
 {
 	"Bifrost is upgrading": "Bifrost 正在升级",
+	"Bifrost couldn't load": "无法加载 Bifrost",
 	"A new version of Bifrost is being rolled out. This page will retry automatically.": "Bifrost 正在部署新版本，此页面将自动重试。",
 	"Bifrost is still upgrading. If this is taking longer than expected, reach out to your administrator for more information.": "Bifrost 仍在升级。如果等待时间过长，请联系管理员了解详情。",
+	"The dashboard didn't finish loading. A proxy, firewall or browser extension may be blocking its files. Check your network and reload.": "控制台未能完成加载。代理、防火墙或浏览器扩展可能拦截了页面文件。请检查网络后刷新页面。",
 	"Waiting for the upgrade to complete&hellip;": "正在等待升级完成…",
 	"Automatic reload paused": "自动刷新已暂停",
+	"Dashboard files unreachable": "无法访问控制台文件",
 	"Reload now": "立即刷新"
 }
