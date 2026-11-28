@@ -4,8 +4,8 @@ set -Eeuo pipefail
 image=${1:?image required}
 expected_version=${2:?version required}
 : "${SMOKE_VOLUME:?isolated test volume required}"
-previous_image=jjjjmo/bifrost:2.5.0-zh@sha256:30c372c4ad012d6daa7cb6d6cb17d1899fb36074f84732c569a9ffd995a6299f
-previous_version=v2.5.0-zh
+previous_image=jjjjmo/bifrost:2.6.0-zh@sha256:62b8f5bbaac5429ec79a3e8f5315fcd54541e0bc66fa74a9fabf65527cc4d45b
+previous_version=v2.6.0-zh
 setup_token=$(openssl rand -hex 32)
 echo "::add-mask::$setup_token"
 endpoint=http://127.0.0.1:18080

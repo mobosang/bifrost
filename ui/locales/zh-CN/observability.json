@@ -792,6 +792,7 @@
 			"toastExported_other": "已导出 {{count}} 条日志",
 			"toastFailed": "导出失败：{{error}}",
 			"summary": {
+				"jobId": "任务 ID：{{value}}",
 				"search": "搜索“{{value}}”",
 				"request": "请求“{{value}}”",
 				"providers": "供应商（{{total}}）",
@@ -818,6 +819,21 @@
 		"batchMixedModel": "混合"
 	},
 	"relayLogs": {
+		"jobReasons": {
+			"relay_job_row_missing": "结算行在扣费前已被删除",
+			"relay_job_relay_deleted": "任务完成前中继已被删除或无法加载",
+			"relay_job_no_usage": "最终回复中没有可计价的用量",
+			"relay_job_rejected": "上游拒绝了任务 ID",
+			"relay_job_access_denied": "上游拒绝访问该任务",
+			"relay_job_gone": "上游已找不到该任务",
+			"relay_job_timeout": "未在超时前完成",
+			"relay_job_params": "无法读取任务设置"
+		},
+		"jobOutcome": {
+			"unpriced": "未计价",
+			"failed": "失败",
+			"succeeded": "成功"
+		},
 		"fields": {
 			"relay": "中继",
 			"kind": "类型",
@@ -829,14 +845,18 @@
 			"streamed": "已流式传输",
 			"virtualKey": "虚拟密钥",
 			"businessUnit": "业务单元",
-			"job": "作业",
+			"job": "任务",
 			"call": "调用",
-			"jobSettlement": "作业结算",
+			"jobSettlement": "任务结算",
 			"yes": "是",
 			"no": "否"
 		},
 		"columns": {
-			"jobBadge": "作业",
+			"startsJob": "启动任务 {{id}}",
+			"jobUntracked": "任务未跟踪",
+			"jobUnpriced": "未计价：{{reason}}",
+			"jobFailed": "失败：{{status}}",
+			"jobBadge": "任务",
 			"noRoute": "无路由",
 			"route": "路由 {{route}}",
 			"settled": "已结算：{{status}}",
@@ -876,13 +896,21 @@
 			"perRequest": "{{value}}/请求"
 		},
 		"detail": {
+			"jobStatusStat": "任务状态",
+			"jobNotSettled": "尚未结算",
+			"jobSettlementFailed": "无法检查结算。",
+			"jobSettlement": "任务结算",
+			"jobUntracked": "任务未跟踪",
+			"costUnpriced": "未计价",
+			"unpricedBody": "Bifrost 无法为此任务计价，因此其费用未知，任务本身未扣费。启动调用保留其自身的扣费。",
+			"unpricedTitle": "未计价的任务",
 			"loadingDetails": "正在加载中继日志详情",
 			"notFound": "未找到中继日志",
 			"loadFailed": "无法加载此中继日志。",
 			"gone": "此中继日志已不存在。",
 			"title": "请求详情",
 			"route": "路由",
-			"jobLine": "作业 {{id}}",
+			"jobLine": "任务 {{id}}",
 			"matched": "已匹配",
 			"tokensInOut": "Token 输入 / 输出",
 			"totalNotPriced": "共 {{total}} · 不计价",
@@ -906,6 +934,11 @@
 			"tokensNotPricedValue": "输入 {{input}} / 输出 {{output}}",
 			"matchedRoute": "匹配的路由",
 			"parentLog": "父日志",
+			"jobLastStatus": "最后的任务状态",
+			"jobLastHttpStatus": "最后一次轮询的 HTTP 状态",
+			"jobSettledAt": "结算时间",
+			"jobSettledBy": "由状态查询结算",
+			"jobLastError": "未计价结束的原因",
 			"responseBodyPreview": "响应正文（预览）",
 			"filterByValue": "显示具有此值的中继调用",
 			"queryParameters": "查询参数",
@@ -915,12 +948,13 @@
 			"contentHidden": "此请求已禁用内容日志记录。"
 		},
 		"filters": {
+			"unpriced": "未计价的任务",
 			"reset": "重置",
 			"searchRelays": "搜索中继",
 			"searchMethods": "搜索方法",
 			"billing": "计费",
 			"calls": "调用",
-			"jobSettlements": "作业结算",
+			"jobSettlements": "任务结算",
 			"teams": "团队",
 			"customers": "客户",
 			"businessUnits": "业务单元",
@@ -929,7 +963,7 @@
 			"maxCost": "最大 $",
 			"minimumCost": "最低费用",
 			"maximumCost": "最高费用",
-			"exactJobID": "精确作业 ID",
+			"exactJobID": "精确任务 ID",
 			"exactParentRequestID": "精确父请求 ID"
 		},
 		"grants": {

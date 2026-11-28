@@ -127,6 +127,11 @@ test("localizes relay creation and preserves credentials, route names and URLs",
     credential: { value: { value: "User-Provided-Secret" } },
   });
   await expect(page.getByText("中继添加成功", { exact: true })).toBeVisible();
+  await page.getByTestId("relay-routes-add-job").click();
+  const jobSheet = page.getByTestId("relay-async-job-sheet");
+  await expect(jobSheet.getByText("任务 ID 路径（必填）", { exact: true })).toBeVisible();
+  await expect(page.getByTestId("relay-job-id-path")).toHaveAttribute("placeholder", "JobId");
+  await page.getByTestId("relay-async-job-cancel").click();
   await switchLanguage(page);
   await expect(page.getByTestId("relay-edit-config")).toHaveAccessibleName(
     "Edit relay configuration",
@@ -265,7 +270,7 @@ test("localizes news sources, preserves feed names and URLs, and switches to Eng
   await expect(page.getByTestId("notification-tab-news")).toContainText("News");
 });
 
-test("localizes OpenAPI server creation without changing the spec URL or operation data", async ({
+test("localizes MCP authentication and OpenAPI creation without changing the spec URL or operation data", async ({
   page,
 }) => {
   await page.route("**/api/**", async (route) => {
@@ -305,6 +310,20 @@ test("localizes OpenAPI server creation without changing the spec URL or operati
   await page.goto("/workspace/mcp-registry");
   await page.getByTestId("create-mcp-client-btn").click();
   await page.getByTestId("client-name-input").fill("user_api");
+  const authType = page.getByTestId("auth-type-select");
+  await authType.click();
+  await page.getByTestId("auth-type-client-credentials").click();
+  await expect(authType).toHaveText("OAuth 客户端凭据");
+  await expect(page.getByTestId("client-credentials-token-url-input")).toHaveAttribute(
+    "placeholder",
+    "自动发现令牌地址",
+  );
+  await authType.click();
+  await page.getByTestId("auth-type-aws-sigv4").click();
+  await expect(authType).toHaveText("AWS IAM（SigV4 签名）");
+  await expect(page.getByTestId("aws-sigv4-service-select")).toContainText("bedrock-agentcore");
+  await authType.click();
+  await page.getByTestId("auth-type-none").click();
   await page.getByTestId("mcp-server-source-openapi").click();
   await expect(page.getByTestId("mcp-server-source-openapi")).toContainText("根据 OpenAPI 规范生成");
   await page.getByTestId("openapi-spec-source-tab-url").click();
