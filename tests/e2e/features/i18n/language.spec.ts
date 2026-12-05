@@ -318,6 +318,9 @@ test("localizes MCP authentication and OpenAPI creation without changing the spe
     "placeholder",
     "自动发现令牌地址",
   );
+  const audience = page.getByTestId("client-credentials-audience-input");
+  await expect(audience).toHaveAccessibleName("令牌受众（可选）");
+  await expect(audience).toHaveAttribute("placeholder", "API 标识符，例如 https://api.example.com");
   await authType.click();
   await page.getByTestId("auth-type-aws-sigv4").click();
   await expect(authType).toHaveText("AWS IAM（SigV4 签名）");
