@@ -1,5 +1,6 @@
 {
 	"providers": {
+		"safeguardsClassifier": "自动模式分类器",
 		"title": "供应商",
 		"configuredProviders": "已配置的供应商",
 		"selectProvider": "选择供应商",
@@ -137,13 +138,17 @@
 		"debugging": {
 			"sendBackRawRequest": "回传原始请求",
 			"sendBackRawRequestHelp": "在 API 响应中随解析后的请求一并返回原始供应商请求。",
-			"sendBackRawRequestHint": "可用请求头按请求覆盖：<code>x-bf-send-back-raw-request: {{value}}</code>",
+			"sendBackRawRequestHint": "如需单独覆盖某次请求的设置，请添加请求头：<code>x-bf-send-back-raw-request: {{value}}</code>",
 			"sendBackRawResponse": "回传原始响应",
 			"sendBackRawResponseHelp": "在 API 响应中随解析后的响应一并返回原始供应商响应。",
-			"sendBackRawResponseHint": "可用请求头按请求覆盖：<code>x-bf-send-back-raw-response: {{value}}</code>",
+			"sendBackRawResponseHint": "如需单独覆盖某次请求的设置，请添加请求头：<code>x-bf-send-back-raw-response: {{value}}</code>",
 			"storeRaw": "存储原始请求/响应",
 			"storeRawHelp": "将原始请求和响应载荷持久化到日志记录中。",
-			"storeRawHint": "可用请求头按请求覆盖：<code>x-bf-store-raw-request-response: {{value}}</code>"
+			"storeRawHint": "如需单独覆盖某次请求的设置，请添加请求头：<code>x-bf-store-raw-request-response: {{value}}</code>",
+			"rawMode": "应用范围",
+			"rawModeHelp": "以上原始请求和响应设置可应用于所有请求，也可仅应用于已送达提供商但执行失败的请求。",
+			"rawModeAll": "所有请求",
+			"rawModeErrorsOnly": "仅失败的请求"
 		},
 		"openaiConfig": "OpenAI 配置",
 		"network": {
@@ -1645,6 +1650,8 @@
 			"output_cost_per_standard_speech_audio_token_voice_live": "输出 / 标准语音音频 token（Voice Live）",
 			"input_cost_per_custom_speech_audio_token_voice_live": "输入 / 自定义语音音频 token（Voice Live）",
 			"output_cost_per_custom_speech_audio_token_voice_live": "输出 / 自定义语音音频 token（Voice Live）",
+			"output_cost_per_avatar_second": "虚拟形象输出 / 秒",
+			"output_cost_per_custom_avatar_second": "自定义虚拟形象输出 / 秒",
 			"output_cost_per_video_token": "输出 / 视频 token",
 			"input_cost_per_image_token": "输入 / 图像 token",
 			"input_cost_per_image": "输入 / 图像",

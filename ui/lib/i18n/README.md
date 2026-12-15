@@ -1,6 +1,6 @@
 # WebUI 语言维护与 Docker 发布
 
-本分支基于官方正式版 [Bifrost HTTP v2.8.0](https://github.com/maximhq/bifrost/releases/tag/transports%2Fv2.8.0)，通过常规合并保留上游历史。
+本分支基于官方正式版 [Bifrost HTTP v2.9.1](https://github.com/maximhq/bifrost/releases/tag/transports%2Fv2.9.1)，通过常规合并保留上游历史。
 
 ## 语言方案
 
@@ -9,7 +9,7 @@ v2.5.0 已引入原生 i18next 和 11 种语言。本分支改用该实现，移
 - 默认简体中文，不随浏览器的英文偏好改变；已保存的其他语言继续有效。
 - 旧版 `bifrost.locale=en-US` 和 `bifrost_locale` cookie 自动兼容为原生 `en`。localStorage 不可用时使用 cookie；两者都不可用时仍可切换当前页面语言。
 - 登录、首次设置、工作区账户菜单和客户端设置均可切换语言。切换立即生效，不刷新页面，也不提交服务器配置。
-- 翻译位于 `ui/locales/zh-CN/`，与上游使用相同的命名空间、键、占位符和复数规则。v2.8.0 更新了 MCP OAuth、Warp 推理认证、治理排序和模型排行的中文文案。
+- 翻译位于 `ui/locales/zh-CN/`，与上游使用相同的命名空间、键、占位符和复数规则。v2.9.1 更新了 MCP 服务器描述、对象存储标签、原始请求和响应记录、虚拟形象计费和工具审核的中文文案。
 - `plugin.mts` 为 `index.html` 中的升级恢复和文件加载失败提示提供译文。这些提示在主 JavaScript 包加载失败时仍可显示，页面组件继续使用原生 i18next。
 
 用户输入、模型输出、提供商及模型 ID、凭据、协议字段、原始日志和代码示例保留原值。已知认证和网络错误在显示时翻译；未知后端或第三方诊断保留原文，日志存储的控制流回退消息也保持原值。企业版私有页面不在此仓库内。
@@ -55,14 +55,14 @@ npx playwright test --config=i18n.config.ts
 - `DOCKER_USERNAME`：Docker ID，当前为 `jjjjmo`。
 - `DOCKER_PASSWORD`：具有 Read & Write 权限的 Docker Hub PAT。
 
-在 Actions 中手动运行 **Publish Chinese Docker image**（`dockerhub-zh.yml`）。工作流先检查翻译和单元测试，再从当前提交构建镜像。在隔离卷中，从 `2.7.0-zh` 升级后重新启动旧镜像，验证两个版本都能读取已存储的配置。发布前还会用 Ubuntu 24.04 环境预装的 Chrome 测试镜像中的 WebUI。
+在 Actions 中手动运行 **Publish Chinese Docker image**（`dockerhub-zh.yml`）。工作流先检查翻译和单元测试，再从当前提交构建镜像。在隔离卷中，从 `2.8.0-zh` 升级后重新启动旧镜像，验证两个版本都能读取已存储的配置。发布前还会用 Ubuntu 24.04 环境预装的 Chrome 测试镜像中的 WebUI。
 
-发布 `2.8.0-zh`、`2.8.0`、`latest` 和 `sha-<提交前12位>` 四个镜像标签。版本和镜像标签随 `transports/version` 更新，容器中显示 `v2.8.0-zh`。工作流汇总记录提交和镜像 digest，便于部署固定版本。
+发布 `2.9.1-zh`、`2.9.1`、`latest` 和 `sha-<提交前12位>` 四个镜像标签。版本和镜像标签随 `transports/version` 更新，容器中显示 `v2.9.1-zh`。工作流汇总记录提交和镜像 digest，便于部署固定版本。
 
 本地构建也可以使用：
 
 ```sh
-docker build -f transports/Dockerfile.local --build-arg VERSION=2.8.0-zh -t bifrost-zh:2.8.0 .
+docker build -f transports/Dockerfile.local --build-arg VERSION=2.9.1-zh -t bifrost-zh:2.9.1 .
 ```
 
 `transports/Dockerfile` 和 `.local` 在未传 VERSION 或其值为 unknown 时从 `transports/version` 读取版本，避免 `vunknown`，并兼容带或不带 `v` 的自定义版本。回归检查为 `node --test transports/docker-version.test.mjs`。
@@ -74,7 +74,7 @@ docker build -f transports/Dockerfile.local --build-arg VERSION=2.8.0-zh -t bifr
 ```yaml
 services:
   bifrost:
-    image: jjjjmo/bifrost:2.8.0-zh
+    image: jjjjmo/bifrost:2.9.1-zh
     container_name: bifrost
     restart: unless-stopped
     ports:

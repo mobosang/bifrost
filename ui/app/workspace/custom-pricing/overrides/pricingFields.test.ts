@@ -93,7 +93,8 @@ describe("pricingFieldUnit", () => {
 			expect(byUnit[unit], `${field.key} resolved to unexpected unit ${unit}`).toBeDefined();
 			byUnit[unit].push(field.key);
 		}
-		expect(PRICING_FIELDS).toHaveLength(137);
+		expect(PRICING_FIELDS).toHaveLength(139);
+		expect(byUnit.currency).toEqual(expect.arrayContaining(["output_cost_per_avatar_second", "output_cost_per_custom_avatar_second"]));
 		expect(byUnit.multiplier).toEqual(["inference_geo_us_multiplier", "off_peak_cost_multiplier"]);
 		expect(byUnit.character).toEqual(["input_cost_per_character"]);
 		// Sanity: the split is real, not everything collapsing into one bucket.

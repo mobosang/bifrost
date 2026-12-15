@@ -308,8 +308,12 @@ test("localizes MCP authentication and OpenAPI creation without changing the spe
     await route.fulfill({ json });
   });
   await page.goto("/workspace/mcp-registry");
-  await page.getByTestId("create-mcp-client-btn").click();
+  await page.getByTestId("create-mcp-client-btn").filter({ visible: true }).first().click();
   await page.getByTestId("client-name-input").fill("user_api");
+  await expect(page.getByTestId("client-description-input")).toHaveAttribute(
+    "placeholder",
+    "例如：查看仪表盘和告警，查询 Prometheus 和 Loki",
+  );
   const authType = page.getByTestId("auth-type-select");
   await authType.click();
   await page.getByTestId("auth-type-client-credentials").click();
